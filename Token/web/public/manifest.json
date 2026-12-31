@@ -1,0 +1,17 @@
+{
+  "name": "SmartToken 360",
+  "short_name": "SmartToken",
+  "description": "India's all-in-one digital queue and appointment booking platform. Book Your Turn. Skip The Line. Save Your Time.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F8FC",
+  "theme_color": "#0B57D0",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230B57D0'/%3E%3Crect x='40' y='56' width='112' height='80' rx='18' fill='%23FFFFFF'/%3E%3Ccircle cx='96' cy='96' r='22' fill='%2366B2FF'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

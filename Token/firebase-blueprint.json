@@ -1,0 +1,210 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, language, accessibility, and favorite businesses.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "User full name." },
+        "phone": { "type": "string", "description": "Optional mobile number." },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi"], "description": "Preferred UI language." },
+        "elderlyMode": { "type": "boolean", "description": "Large-text accessible mode flag." },
+        "darkMode": { "type": "boolean", "description": "Dark theme preference flag." },
+        "favoriteBusinessIds": { "type": "array", "description": "Bounded list (max 50) of favorited business IDs." },
+        "role": { "type": "string", "enum": ["customer", "owner"], "description": "Selected non-admin role." },
+        "suspended": { "type": "boolean", "description": "Admin-managed suspension status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update." }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "elderlyMode", "darkMode", "favoriteBusinessIds", "role", "suspended", "createdAt", "updatedAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Service provider listing with live queue state, counters, and hours.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the business owner." },
+        "name": { "type": "string", "description": "Business display name." },
+        "category": { "type": "string", "description": "Category ID from supported categories." },
+        "city": { "type": "string", "description": "City name." },
+        "area": { "type": "string", "description": "Neighborhood or locality." },
+        "address": { "type": "string", "description": "Public street address." },
+        "businessPhone": { "type": "string", "description": "Public business reception phone." },
+        "openHours": { "type": "string", "description": "Operating hours summary." },
+        "description": { "type": "string", "description": "Short business description." },
+        "branchName": { "type": "string", "description": "Branch identifier." },
+        "imageKey": { "type": "string", "enum": ["hospital", "bank", "salon", "hero"], "description": "Bundled visual asset key." },
+        "dailyTokenLimit": { "type": "integer", "description": "Maximum tokens allowed per day." },
+        "avgServiceMinutes": { "type": "integer", "description": "Estimated service minutes per token." },
+        "countersCount": { "type": "integer", "description": "Number of active service counters." },
+        "currentTokenNumber": { "type": "integer", "description": "Currently serving token sequence number." },
+        "lastIssuedTokenNumber": { "type": "integer", "description": "Most recently issued token sequence number." },
+        "queueStatus": { "type": "string", "enum": ["OPEN", "PAUSED", "CLOSED_EMERGENCY", "HOLIDAY"], "description": "Real-time queue status." },
+        "announcement": { "type": "string", "description": "Emergency or holiday announcement text." },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "SUSPENDED"], "description": "Admin moderation status." },
+        "ratingAvg": { "type": "number", "description": "Average star rating." },
+        "ratingCount": { "type": "integer", "description": "Total number of reviews." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["ownerId", "name", "category", "city", "area", "address", "businessPhone", "openHours", "description", "branchName", "imageKey", "dailyTokenLimit", "avgServiceMinutes", "countersCount", "currentTokenNumber", "lastIssuedTokenNumber", "queueStatus", "announcement", "approvalStatus", "ratingAvg", "ratingCount", "createdAt", "updatedAt"]
+    },
+    "BusinessService": {
+      "title": "BusinessService",
+      "description": "Service offering and charge belonging to a business.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "priceInr": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "name", "durationMinutes", "priceInr", "active", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Staff counter operator belonging to a business.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "roleTitle": { "type": "string" },
+        "counterNumber": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "name", "roleTitle", "counterNumber", "active", "createdAt", "updatedAt"]
+    },
+    "QueueToken": {
+      "title": "QueueToken",
+      "description": "Digital queue token and appointment booking.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerLabel": { "type": "string" },
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "businessOwnerId": { "type": "string" },
+        "businessCategory": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "priceInr": { "type": "number" },
+        "tokenNumber": { "type": "integer" },
+        "tokenCode": { "type": "string" },
+        "slotLabel": { "type": "string" },
+        "queueType": { "type": "string", "enum": ["NORMAL", "SENIOR_ACCESSIBILITY", "WALK_IN", "EMERGENCY"] },
+        "counterNumber": { "type": "integer" },
+        "status": { "type": "string", "enum": ["WAITING", "SERVING", "SKIPPED", "COMPLETED", "CANCELLED"] },
+        "paymentStatus": { "type": "string", "enum": ["PAY_AT_COUNTER", "DEMO_PAID", "REFUNDED"] },
+        "estimatedWaitMinutes": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "customerLabel", "businessId", "businessName", "businessOwnerId", "businessCategory", "serviceId", "serviceName", "priceInr", "tokenNumber", "tokenCode", "slotLabel", "queueType", "counterNumber", "status", "paymentStatus", "estimatedWaitMinutes", "notes", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer rating and review for a business.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "userId", "authorName", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "ComplaintReport": {
+      "title": "ComplaintReport",
+      "description": "Customer complaint or reported business record for Super Admin review.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWING", "RESOLVED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reporterName", "businessId", "businessName", "reason", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User-scoped booking reminders and queue alerts.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "tokenCode": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "tokenCode", "read", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform banner and feature toggles.",
+      "type": "object",
+      "properties": {
+        "announcementBanner": { "type": "string" },
+        "maintenanceMode": { "type": "boolean" },
+        "subscriptionsEnabled": { "type": "boolean" },
+        "supportPhone": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcementBanner", "maintenanceMode", "subscriptionsEnabled", "supportPhone", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences scoped to userId."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped queue alerts and booking reminders."
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Service provider profiles and real-time queue status."
+    },
+    "/businesses/{businessId}/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/BusinessService" },
+      "description": "Services and charges offered by a business."
+    },
+    "/businesses/{businessId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Staff accounts and counter assignments managed by business owner."
+    },
+    "/tokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/QueueToken" },
+      "description": "Digital tokens and appointment bookings scoped to customer and business owner."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer ratings and reviews for businesses."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ComplaintReport" },
+      "description": "Customer complaints and business reports for Super Admin."
+    },
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Platform configuration and emergency announcements."
+    }
+  }
+}
