@@ -1,0 +1,26 @@
+name: Extract Token Receipt
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract Token ZIP
+        run: |
+          mkdir -p Token
+          unzip -o smarttoken-360.zip -d Token
+
+      - name: Commit Extracted Files
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add Token
+          git commit -m "Extract Token Receipt project" || exit 0
+          git push
